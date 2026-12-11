@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Leaflet Map in Table</title>
+  <style>
+
+body {
+  margin: 0;
+	line-height: 1.5;
+	color: black;
+	background-color:#faf0e6;
+	font-size:17px;
+}
+
+h1 {
+	font-family: Georgia, Times, "Times New Roman";
+	text-align:center;
+	font-size:50px;
+	Color:#454545
+}
+
+h2 {
+	font-size:28px;
+	Color:#454545
+
+}
+    /* IMPORTANT: map container must have a height */
+    .map-cell {
+      width: 780px;
+      height: 500px;
+    }
+
+ul.topnav {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #333;
+}
+
+ul.topnav li {float: left;}
+
+ul.topnav li a {
+  display: block;
+  color: white;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+}
+
+ul.topnav li a:hover:not(.active) {background-color: #111;}
+
+ul.topnav li a.active {background-color: #04AA6D;}
+
+ul.topnav li.right {float: right;}
+
+@media screen and (max-width: 600px) {
+  ul.topnav li.right, 
+  ul.topnav li {float: none;}
+}
+
+#bibliography 
+{
+width: 100%;
+max-width: 1100px;
+
+}
+
+#bibliography li
+{
+margin:15px;
+}
+
+#BowieUT
+{
+}
+
+
+
+
+.info {
+    padding: 6px 8px;
+    font: 14px/16px Arial, Helvetica, sans-serif;
+    background: white;
+    background: rgba(255,255,255,0.8);
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    border-radius: 5px;
+}
+.info h4 {
+    margin: 0 0 5px;
+    color: #777;
+}
+
+.legend {
+    line-height: 18px;
+    color: #555;
+}
+.legend i {
+    width: 18px;
+    height: 18px;
+    float: left;
+    margin-right: 8px;
+    opacity: 0.7;
+}
+  </style>
+  <!-- Leaflet CSS -->
+<link rel="stylesheet" href="leaflet/leaflet.css" >
+      <script src="leaflet/leaflet.js"></script>
+ 	<link rel="stylesheet" href="leaflet.legend.css">
+     <script src="leaflet.legend.js"></script>
+<script src="curve/leaflet.curve.js"></script>
+<script type="text/javascript" src="WordMaps.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+<script src="district_geojson.js"></script>
+
+
+
+</head>
+
+<body>
+<header>
+	<h1>American English History</h1>
+<hr>
+<br>
+</header>
+                        <ul class="topnav">
+                        
+                            <li>
+                                <a href="Map Front Vowels.html" title="Front Vowels" style="font-size:2vw">Front Vowels</a>
+                            </li>
+                        
+                            <li >
+                                <a href="Map Mid Vowels.html" title="Central Vowels"  style="font-size:2vw">Central Vowels</a>
+                            </li>
+                        
+                            <li >
+                                <a href="Map Back Vowels.html" title="Low Back Vowels"  style="font-size:2vw">Low Back Vowels</a>
+                            </li>
+                        
+                            <li >
+                                <a href="Map Diphthongs.html" title="Diphthongs"  style="font-size:2vw">Diphthongs</a>
+                            </li>
+                        
+                            <li >
+                                <a href="Map PreR.html" title="Vowels Before R"  style="font-size:2vw">Vowels Before R</a>
+                            </li>
+                        
+                            <li >
+                                <a href="Map PreL.html" title="Conditional Mergers" style="font-size:2vw">Conditional Mergers</a>
+                            </li>
+                            
+                            <li>
+                                <a href="Map Consonants.html" title="Consonants" style="font-size:2vw">Consonants</a>
+                            </li>
+
+                        </ul>
+                    
+<table>
+  <tr>
+  <td>
+    <b><p style="font-family:verdana">Front Vowels</b></p><p class=table  style="font-size:2vw">/&#230;/ as in "trap"*, /&#603;/ as in "dress", /&#618;/ as in "kit", /ei/ as in "face"*, /ii/ as in "fleece"<br>
+<span style="font-size:11px;">*In pane-pain unmerged accents /ei/ is two phonemes, /ei/ and /e:/, derived from Middle English /ai/ and /a:/<br>**The BATH lexical set (historical /af/ /as/ /ath/ and /anC/) is arguably in a seperate phoneme in some dialects</span>
+	</p></td>
+	</tr>
+    <tr><td>
+      <div id="map" class="map-cell" width="780" height="500"></div>
+    </td>
+  </tr><tr>
+	<td><p><b>/&#230;/,/&#603;/ retraction:</b> Dotted-Low Back Merger (Stage 1 of "Low Back Merger Shift") Dashed- /&#230;/ retraction: Solid - /&#603;/ and /&#618;/ retraction.   
+<br><b>Northern Cities Vowel Shift:</b> Dashed- /&#230;/ raising (Stage 1) Thick -  /&#603;/ and /&#652;/ retraction (Stage 3).
+		<br><b>Southern/African American vowel shift:</b>  thin- monophthong /ai/ (SVS Stage 1)  dotted- raised /&#230;/ (AAVS stage 1) Dark - /&#603;/-/ei/ reversal  (SVS/AAVS Stage 2) Darker - /&#618;/-/ii/ reversal (SVS/AAVS Stage 3)
+</p></td></tr>
+</table>
+
+
+<button id="first-button">First button</button>
+<button id="second-button">Second button</button>
+
+	
+<h2>Audio Sources</h2>
+<ul>
+<li>DARE fieldwork recordings
+<li>Linguistic Atlas Project fieldwork recordings
+<li>Linguistic Atlas Project fieldwork recordings
+<li>Recordings of Americans born in the 1800s
+<li>Dictionary of Newfoundland
+<li>Rick Aschman's Map
+<li>Accents of English archive
+<li>Demo of ingressive "ayuh." Ingressive "yeah" is traditional in Atlantic Canada, Maine and 19th century Massachusetts. ()
+</ul>
+
+<div id = "bibliography">
+<h2>Full Bibilography</h2>
+<ul>
+
+<div id = "subsection">
+<li>Allen, Harold. <i>The Linguistic Atlas of the Upper Midwest</i> vol. 3, University of Minnesota Press 1973.
+</div>
+<div id=Aceto2010><li>Aceto, Michael. "Dominican Kokoy." D. Schreier et al (2010): 171-194.<a href=https://www.google.com/books/edition/The_Lesser_Known_Varieties_of_English/-TGSgT2SyH0C?hl=en&gbpv=1&dq=dominican+kokoy&pg=PA171&printsec=frontcover>Google Books</a></div>
+<div id=Allen1973><li>Allen, Harold. <i>The Linguistic Atlas of the Upper Midwest</i> vol. 3, University of Minnesota Press 1973.<a href=https://books.google.com/books?id=pxW9swEACAAJ&newbks=0&hl=en>Google Books</a></div>
+<div id=Ash2002><li>Ash, Sharon. "The distribution of a phonemic split in the Mid-Atlantic region: Yet more on short a." (2002).<a href=https://repository.upenn.edu/bitstreams/2c058a93-b9a2-4751-ac38-b204447a923e/download>link</a></div>
+<div id=Ayres1933><li>Ayres, Harry Morgan. "Bermudian English." American Speech 8.1 (1933): 3-10.<a href=https://www.jstor.org/stable/3181810>link</a></div>
+<div id=Babbitt1892><li>Babbitt, E. H. The English of the lower classes in New York City and vicinity. Dialect Notes 1:457-64, 1896. <a href=https://babel.hathitrust.org/cgi/pt?id=mdp.39015049191995&seq=495>Hathitrust</a></div>
+<div id=Baker-Smemoe2014><li>Baker-Smemoe, Wendy & Jones, Breana. "Religion on the Border: The Effect of Utah English on English and Spanish Use in the." Language, Borders and Identity (2014): 90.<a href=https://www.google.com/books/edition/Language_Borders_and_Identity/NJwkDQAAQBAJ?hl=en&gbpv=1&dq=smemoe+religion+on+the+border+&pg=PA90&printsec=frontcover>Google Books</a></div>
+<div id=Ball2008><li>Ball, Jessica, and B. May Bernhardt. "First Nations English dialects in Canada: Implications for speech‐language pathology." Clinical linguistics & phonetics 22.8 (2008): 570-588.<a href=https://ecdip.org/wp-content/uploads/2022/01/Dialects-Clinical-Linguistics-article.pdf>link</a></div>
+<div id=Bar-El2017><li>Bar-El, Leora, Laura Felton Rosulek, and Lisa Sprowls. "Montana English and its place in the West." Publication of the American Dialect Society 102.1 (2017): 107-138.<a href=https://read.dukeupress.edu/pads/article-abstract/102/1/107/133500/Montana-English-and-Its-Place-in-the-West>link</a></div>
+<div id=Boberg2000><li>Boberg, Charles. "Geolinguistic diffusion and the US–Canada border." Language variation and change 12.1 (2000): 1-24.<a href=https://www.cambridge.org/core/journals/language-variation-and-change/article/abs/geolinguistic-diffusion-and-the-uscanada-border/2B210A415C9BEBFA70C28046638553F3>link</a></div>
+<div id=Boberg2001><li>Boberg, Charles. "The phonological status of western New England." American Speech 76.1 (2001): 3-29.<a href=https://muse.jhu.edu/article/2796>link</a></div>
+<div id=Boberg2017><li>Boberg, Charles. "Archival data on earlier Canadian English." Listening to the Past: Audio Records of Accents of English (2017): 375-94.<a href=https://www.google.com/books/edition/Listening_to_the_Past/UXM3DgAAQBAJ?hl=en&gbpv=1&dq=archival+data+on+earlier+canadian&pg=PA375&printsec=frontcover>Google Books</a></div>
+<div id=Bowie2017><li>Bowie, David. "Early development of the Western vowel system in Utah." Publication of the American Dialect Society 102.1 (2017): 83-105.<a href=https://read.dukeupress.edu/pads/article-abstract/102/1/83/133499/Early-Development-of-the-Western-Vowel-System-in>link</a></div>
+<div id=Bowie2005><li>Bowie, David. "Language change over the lifespan: A test of the apparent time construct." Language 1 (2005): 1-2005.<a href=https://repository.upenn.edu/bitstreams/9c508a9c-a98d-4e36-bfbb-910174776fc7/download>link</a></div>
+<div id=Bowie2020><li>Bowie, David. "7. English in the North: The Vowels of Southcentral Alaska." Publication of the American Dialect Society 105.1 (2020): 123-143.<a href=https://read.dukeupress.edu/pads/article-abstract/105/1/123/167302/7-English-in-the-North-The-Vowels-of-Southcentral>link</a></div>
+<div id=Britain2010><li>Britain, David, and Andrea Sudbury. "11 Falkland Islands English." The lesser-known varieties of English: An introduction (2010): 209.<a href=https://www.google.com/books/edition/The_Lesser_Known_Varieties_of_English/-TGSgT2SyH0C?hl=en&gbpv=1>Google Books</a></div>
+<div id=Brumbaugh2017><li>Brumbaugh, Susan, and Christian Koops. "Vowel Variation in Albuquerque, New Mexico." Publication of the American Dialect Society 102.1 (2017): 31-57.<a href=https://read.dukeupress.edu/pads/article-abstract/102/1/31/133497/Vowel-Variation-in-Albuquerque-New-Mexico>link</a></div>
+<div id=Butters1986><li>Butters, Ronald R., and Ruth A. Nix. "The English of Blacks in Wilmington, North Carolina." Language variety in the south: Perspectives in Black and White (1986): 254-63.<a href=https://www.google.com/books/edition/Language_Variety_in_the_South/j7V5AAAAIAAJ?hl=en&gbpv=0&bsq=language%20variety%20in%20the%20south%20perspectives%20in%20black%20and%20white>Google Books</a></div>
+<div id=Carter2020><li>Carter, Phillip M., Lydda López Valdez, and Nandi Sims. "New dialect formation through language contact: Vocalic and prosodic developments in Miami English." American Speech: A Quarterly of Linguistic Usage 95.2 (2020): 119-148.<a href=https://read.dukeupress.edu/american-speech/article-abstract/95/2/119/139034/New-Dialect-Formation-Through-Language>link</a></div>
+<div id=Cheng2023><li>Cheng, Andrew, Lisa Jeon, and Dot-Eum Kim. "A comparative study of English vowel shifts and vowel space area among Korean Americans in three dialect regions." Journal of Linguistic Geography 11.1 (2023): 38-52.<a href=https://www.cambridge.org/core/journals/journal-of-linguistic-geography/article/comparative-study-of-english-vowel-shifts-and-vowel-space-area-among-korean-americans-in-three-dialect-regions/04601AE2592D4121065AC8508EE506DA>link</a></div>
+<div id=Childs 2005><li>Childs, Becky, and Walt Wolfram. "Bahamian English: Phonology." A handbook of varieties of English 1 (2004): 435-449.<a href=https://www.google.com/books/edition/The_Americas_and_the_Caribbean/bGjixKTt9JcC?hl=en&gbpv=1&dq=bahamian+english+phonology&pg=PA239&printsec=frontcover>Google Books</a></div>
+<div id=Clarke2010><li>Clarke, Sandra. Newfoundland and Labrador English. Edinburgh University Press, 2010.<a href=https://www.google.com/books/edition/Newfoundland_and_Labrador_English/WO6qBgAAQBAJ?hl=en&gbpv=1&pg=PP1&printsec=frontcover>Google Books</a></div>
+<div id=Clarke2010><li>Clarke, Sandra, Paul De Decker, and Gerard Van Herk. "Canadian Raising in Newfoundland?." Listening to the Past: Audio Records of Accents of English (2017): 395.<a href=https://www.google.com/books/edition/Listening_to_the_Past/IxwsDwAAQBAJ?hl=en&gbpv=1&dq=canadian+raising+in+newfoundland&pg=PA395&printsec=frontcover>Google Books</a></div>
+<div id=Clayton2020><li>Clayton, Ian, and Valerie Fridland. "3. Western Vowel Patterns in White and Native American Nevadans’ Speech." Publication of the American Dialect Society 105.1 (2020): 39-63.<a href=https://read.dukeupress.edu/pads/article-abstract/105/1/39/167293/3-Western-Vowel-Patterns-in-White-and-Native>link</a></div>
+<div id=Cook1966><li>Cook, Mary Jane, and Margaret Amy Sharp. "Problems of Navajo speakers in learning English." Language Learning 16.1‐2 (1966): 21-29.<a href=https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1467-1770.1966.tb00805.x>link</a></div>
+<div id=Cutler2008><li>Cutler, Cecelia. "English in the Turks and Caicos Islands: a look at Grand Turk." Contact Englishes of the eastern Caribbean. John Benjamins Publishing Company, 2008. 51-80.<a href=https://www.torrossa.com/en/resources/an/5001914#page=72>link</a></div>
+<div id=Debose2025><li>Debose, Charles. Samaná English: African American Language in the Dominican Republic. Cambridge Scholars Publishing, 2025.<a href=https://www.google.com/books/edition/Saman%C3%A1_English/APJLEQAAQBAJ?hl=en&gbpv=1&dq=samana+english+african+american+english&pg=PR5&printsec=frontcover>Google Books</a></div>
+<div id=D’Onofrio2020><li>D’Onofrio, Annette, and Janneke Van Hofwegen. "5. Nisei Style: Vowel Dynamism in a Second-Generation Japanese American Community." Publication of the American Dialect Society 105.1 (2020): 79-94.<a href=https://read.dukeupress.edu/pads/article-abstract/105/1/79/167295/5-Nisei-Style-Vowel-Dynamism-in-a-Second>link</a></div>
+<div id=Driscoll2015><li>Driscoll, Anna, and Emma Lape. "Reversal of the Northern Cities Shift in Syracuse, New York." (2015).<a href=https://repository.upenn.edu/entities/publication/16353006-2549-475f-86b6-f1545595ed20>link</a></div>
+<div id=Durian2006><li>Durian, David. A new perspective on vowel variation across the 19th and 20th centuries in Columbus, OH. Diss. The Ohio State University, 2012.<a href=https://etd.ohiolink.edu/acprod/odb_etd/etd/r/1501/10?clear=10&p10_accession_num=osu1356279130>link</a></div>
+<div id=Emerson1889><li>Emerson, O.F. Ithica Dialect. <i>Dialect Notes,</i> vol. 1,85-173. <a href=https://babel.hathitrust.org/cgi/pt?id=mdp.39015049191995&seq=109>Hathitrust</a></div>
+<div id=Escure1983><li>Escure, Geneviève. "Belizean creole." Central American English. John Benjamins Publishing Company, 2011. 29-70.<a href=https://www.google.com/books/edition/Central_American_English/MNaJnkIsphkC?hl=en&gbpv=1>Google Books</a></div>
+<div id=Fogle2008><li>Fogle, Deena. "Indianapolis, Indiana: A prototype of Midland convergence." (2008).<a href=https://repository.upenn.edu/server/api/core/bitstreams/3df32ea1-6b77-4019-88ae-6b1d59b99411/content>link</a></div>
+<div id=Franklin1768><li>Franklin, Benjamin. <i>"A Scheme of New Alphabet and Reformed Mode of Spelling.</i> 1768.<a href=https://archive.org/details/politicalmiscell00franrich/page/466/mode/2up>archive.org</a></div>
+<div id=Frazer1978><li>Frazer, Timothy C. "South Midland pronunciation in the North Central states." American Speech 53.1 (1978): 40-48.<a href=https://www.jstor.org/stable/455338>link</a></div>
+<div id=Fridland2017><li>Fridland, Valerie, and Tyler Kendall. "Western United States." Listening to the past: Audio records of accents of English (2017): 325-49.<a href=https://www.google.com/books/edition/Listening_to_the_Past/UXM3DgAAQBAJ?hl=en&gbpv=1&dq=listen+to+the+past+western+states+valerie+kendall&pg=PA325&printsec=frontcover>Google Books</a></div>
+<div id=Fridland2008><li>Fridland, Valerie. "Patterns of /uw/,/ʊ/, and /ow/ Fronting In Reno, Nevada." American Speech 83.4 (2008): 432-454.<a href=https://read.dukeupress.edu/american-speech/article-abstract/83/4/432/5838/PATTERNS-OF-Uw-AND-Ow-FRONTING-IN-Reno-NEVADA>link</a></div>
+<div id=Glass2025><li>Glass, Lelia. "Social Meanings of the Low-Back-Merger Shift among Young Asian Americans in Georgia." American Speech: A Quarterly of Linguistic Usage 100.2 (2025): 231-258.<a href=https://read.dukeupress.edu/american-speech/article-abstract/100/2/231/400474/Social-Meanings-of-the-Low-Back-Merger-Shift-among>link</a></div>
+<div id=Gordon2002><li>Gordon, Matthew J., and Christopher Strelluf. "Evidence of American regional dialects in early recordings." Listening to the past: Audio records of accents of English (2017): 232-56.<a href=https://www.google.com/books/edition/Listening_to_the_Past/UXM3DgAAQBAJ?hl=en&gbpv=1&dq=evidence+of+american+dialects+in+early+recordings&pg=PA232&printsec=frontcover>Google Books</a></div>
+<div id=Graham2010><li>Graham, Ross. "Honduras/Bay Islands English." The lesser-known varieties of English: An introduction (2010): 92-135.<a href=https://www.google.com/books/edition/The_Lesser_Known_Varieties_of_English/-TGSgT2SyH0C?hl=en&gbpv=1>Google Books</a></div>
+<div id=Grandgent1892><li>Grandgent, Charles H. "Half and Hæf" <i>Dialect Notes</i> vol. 1, p.269-275. 1892<a href=https://babel.hathitrust.org/cgi/pt?id=mdp.39015032337001&seq=283>Hathitrust</a></div>
+<div id=Hale1799><li>Hale, E. <i>A Spelling-Book, Northampton,</i> 1799.<a href=>link</a></div>
+<div id=Hall-Lew2015><li>Hall-Lew, Lauren, et al. "San francisco english and the california vowel shift." The 18th International Conference of the Phonetic Sciences. 2015.<a href=https://www.pure.ed.ac.uk/ws/portalfiles/portal/21806704/Hall_Lew_etal_2015_ICPhS_paper.pdf>link</a></div>
+<div id=Hancock1980><li>Hancock, Ian F. "Texan Gullah: The Creole English of the Brackettville Afro-Seminoles.” Perspectives on American English 29 (1980): 305.<a href=https://www.google.com/books/edition/Perspectives_on_American_English/6zPgjduXBcQC?hl=en&gbpv=1&dq=texan+gullah+creole+of+the&pg=PA305&printsec=frontcover>Google Books</a></div>
+<div id=McBride1993><li>McBride, Justin Titus. Native American English in Oklahoma: Attitudes and vitality. Diss. Oklahoma State University, 2015.<a href=https://openresearch.okstate.edu/bitstreams/d28bef03-dd2c-471c-a919-70b9adfcc773/download>link</a></div>
+<div id=Holliday2016><li>Holliday, Nicole R. "Bermudian English: An acoustic analysis of vowels with implications for sociolinguistic variation." Proceedings of Meetings on Acoustics. Vol. 29. No. 1. Acoustical Society of America, 2016.<a href=https://watermark02.silverchair.com/pma.v29.i1.060005_1.online.pdf?token=AQECAHi208BE49Ooan9kkhW_Ercy7Dm3ZL_9Cf3qfKAc485ysgAABbEwggWtBgkqhkiG9w0BBwagggWeMIIFmgIBADCCBZMGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM4zNVbitddUJvwDbIAgEQgIIFZPTFBsMIWQQEHMKOlSdXBWdP-CTYZHbm081dT_2ZPdRFZdRnr58Z_OP_8ISeLaROayb7vtxp2rIzYDCHQS8DpqPhsicdi6HaXflxByIuTCSSpnSsx8VkYdQLxxVxj7qewvVudfAR2_1fcdsQ7PvyqG3uTZDR0-OV5rtRTrJWacS2R10kqZKFvruNLIRuvGFVIvaxmfi6yN0Sh3144fEoFkFxLFiiTJceplXjYas7zqbp-d_-XId8vnEwCFaGV7B4zbrklYrkVoTvvcSxtplgtwzP7ZIijwBJbkzEEfcCgAmxWo5_1QVPeAhgRdukSV7L845DNeka18dbFnmnkolZC-8ItASY0VHB5P0zXQR8QPc91yjEcU6MYUSDr3k4okpbQT-hRfUTB6agIa8Nvk3b6ljm3_PbBw1hLqm8ytKej9i_1vLfM4T514lR4YaB60ccKd9R624HrxknG9YoLCaIe6wffJB_ivcnwQUtWWaqKR5VdZRmqrQm5lcH2oAGJLVGE-QgSDU5WmXvC7aaC4oxhLDw2kI8EXk36UVNTwTnEW1XKWiV8EsnMIlyooaV7ncgrfO5IM1QjJGe89_zkcXoZUix5M09X-rL0hGyLU2-DkwJD3IbnY8XjvkDfh-ttQpsyeh7rnG8clwBw7kQJwO_wo1GuFsdDGMq7QAst3SfRh2ERUUBnYWodZ642IR7gsM-J0qxyW0fquLn753R-w2EHRECDgimXdUX1p28ZH8OqDQDAXs_2J1IOnQjZ6zlR5q3AFp7h2qeYPvf8kbFRcEyiaVW7MM69CoXbgGMgzT3qJzMYI4czlv--2gGDeeQvpRc8qSJOQ1Rv7lLI7rA0jk5fEGIaHPVvEUQwEJcV4oR5YRxHEPBX8cbRjPFTEGxLSv1oyofoybwDFUjGIEuSukIhgsvhZwDKeT3RaESFEoErb_NBkag0I-qpjoZeFDDk3sIRfzs5Hq2nIaRewV1dQ65R83JmNjz5gTqVFRueKfLpxowncOXqajYhK4AJGOx9ZcN8w2xesixeCJmAbexwndAT5jy6NqysSkcM84v7DUZr35zimpFB2SSpd0iVZGAt9yEeUgPhZJ8LYOgPEagOv-rsVYodvtCwDLDUyZTQ3QhOSzLadRyG1KQSWcY8sHtiXqxieiVkawQGNlzT3bSG7LV0lsnLaLPLN-5BQyl2GYUs6FcZoAx9Glidr9xIuvjcTkxpiQj7YMsMkwmPLco78RTM3tg2YPrzjAoujtfA_RhBjYW286x1s1EKSAl0nxCSuOOIqTtG7yG5W4KClsGRKVmOYOKzNRK0CnIYa3MAmLKmHvgMn2Rhj39-DI2Q8NfoZxDFHu8nLLx-6Eq-9KDPHPW81WPpLO4QQpEW6rXitQJvaTJuMx0SfPbRyJ6Ah5tPhWRHuDUmT96eeoH5XGq7ceupFwhzzQMvtSGjKTDyXFAAicPCwAoAzRPesA4vBF5_nlMMDtzEgLOhLO3Ky6RVnyQ4Fyx-OM3WUWxFStsFe38DftOXevDKPUqw4_1XtJz1g2_7idnd8zLrq9qpLzNmP-GE3isZx7tvYHb_eCwtiF8kVaa2ZO8w7kG3q5baSaNkirJcgQRs03igyUk_C9gi1QWNCVeAOw7cIrIBRt3hvlpFwJ3Xp7P-m7qRHMCnPOBLPYBZOr3P-Sq1suKNh1sx9rL1rQTyILNMHqUoXbTqW7EXq90yTi96LfDKO24pUJmTLd0UQyDM9M2jUelCP3qLvI3VacKKgDKAuP1Tqc4bd7SiOzRNWLJqpnS6CxeU1K7uea--liQb2uhH0qRpQoEDbu04M70dx4DR9ozqw3t12kM1K5qtbp84A>link</a></div>
+<div id=Ito 2010><li>Ito, Rika. "Accommodation to the local majority norm by Hmong Americans in the Twin Cities, Minnesota." American Speech 85.2 (2010): 141-162.<a href=https://read.dukeupress.edu/american-speech/article-abstract/85/2/141/5873/ACCOMMODATION-TO-THE-LOCAL-MAJORITY-NORM-BY-HMONG>link</a></div>
+<div id=Jones2021><li>Jones, Jonathan A., and Margaret EL Renwick. "Spatial analysis of sub-regional variation in Southern US English." Journal of Linguistic Geography 9.2 (2021): 86-105.
+<a href=https://www.cambridge.org/core/services/aop-cambridge-core/content/view/34BD333B2F6ACE907124FA242BAD7129/S204975472100007Xa.pdf/spatial-analysis-of-sub-regional-variation-in-southern-us-english.pdf>link</a></div>
+<div id=Jones2015><li>Jones, Taylor. "Toward a description of african american vernacular english dialect regions using “black twitter”." American speech 90.4 (2015): 403-440.<a href=https://read.dukeupress.edu/american-speech/article-abstract/90/4/403/5470/Toward-a-Description-of-African-American>link</a></div>
+<div id=Jones2020><li>Jones, Taylor. Variation in African American English: The great migration and regional differentiation. Diss. University of Pennsylvania, 2020.<a href=>link</a></div>
+<div id=Kapner2019><li>Kapner, Julianne. "Snowy days and nasal A’s: examining the Rochester accent of English through oral histories." (2019).<a href=https://urresearch.rochester.edu/institutionalPublicationPublicView.action?institutionalItemId=34533>link</a></div>
+<div id=Kenyon1890><li>Kenyon, J.S.. The Phonology of Western Reserve (Word- List). Dialect Notes 4:387-404, 1913. <a href=https://babel.hathitrust.org/cgi/pt?id=mdp.39015049192027&seq=412>Hathitrust</a></div>
+<div id=Kiefte2010><li>Kiefte, Michael, and Elizabeth Kay-Raining Bird. "Canadian Maritime English." The lesser-known varieties of English: An introduction (2010): 59-71.<a href=https://www.google.com/books/edition/The_Lesser_Known_Varieties_of_English/-TGSgT2SyH0C?hl=en&gbpv=1&dq=canadian+maritime+english&pg=PA59&printsec=frontcover>Google Books</a></div>
+<div id=Kinsey2024><li>Kinsey, Sonya. Witsuwit’en English: Language Shift and First Nations English in Canada. Diss. Dissertation, Universität Freiburg, 2024, 2024.<a href=https://freidok.uni-freiburg.de/data/244110>link</a></div>
+<div id=Kohn2016><li>Kohn, Mary Elizabeth, Tiffany Hattesohl, and Carly Stithem. "A New Majority: Latino English in Liberal, Kansas." (2016).<a href=https://newprairiepress.org/isla/conference/2016/8/>link</a></div>
+<div id=Kurath1963><li>Kurath, Hans, and Raven I. McDavid. 1961. The pronunciation of English in the Atlantic states. Ann Arbor: University of Michigan Press.<a href=https://babel.hathitrust.org/cgi/pt?id=uc1.32106001579140&seq=1>Hathitrust</a></div>
+<div id=Labov2006><li>Labov, W., Ash, S., & Boberg, C. (2006). The atlas of North American English: Phonetics, phonology, and sound change: A multimedia reference tool. Mouton de Gruyter.<a href=https://www.google.com/books/edition/The_Atlas_of_North_American_English/tsPvynQtlMoC?hl=en&gbpv=1&dq=atlas+of+north+american+english&printsec=frontcover>Google Books</a></div>
+<div id=Labov1968><li>Labov, William. "A Study of the Non-Standard English of Negro and Puerto Rican Speakers in New York City. Volume I: Phonological and Grammatical Analysis." (1968).<a href=https://eric.ed.gov/?id=ED028423>link</a></div>
+<div id=Labov1972><li>Labov, William. Sociolinguistic patterns. Philadelphia: University of Pennsylvania Press,  1972.<a href=>link</a></div>
+<div id=Labov2007><li>Labov, William. "Transmission and diffusion." Language 83.2 (2007): 344-387.<a href=https://www.researchgate.net/profile/William-Labov-2/publication/236718955_Transmission_and_Diffusion/links/00b495314fe2d69bb8000000/Transmission-and-Diffusion.pdf>link</a></div>
+<div id=Labov2013><li>Labov, William, Ingrid Rosenfelder, and Josef Fruehwald. "One hundred years of sound change in Philadelphia: Linear incrementation, reversal, and reanalysis." Language 89.1 (2013): 30-65.<a href=research.ed.ac.uk/files/13269097/One_Hundred_Years_of_Sound_Change_in_Philadelphia.pdf>link</a></div>
+<div id=Leap1993><li>Leap, William. American Indian English. United States, University of Utah Press, 2012.<a href=https://www.google.com/books/edition/American_Indian_English/GlQGnehVp6AC?hl=en&gbpv=1>Google Books</a></div>
+<div id=Lee2016><li>Lee, Jinsok. "The participation of a northern New Jersey Korean American community in local and national language variation." American Speech 91.3 (2016): 327-360.<a href=https://read.dukeupress.edu/american-speech/article-abstract/91/3/327/6157/The-Participation-of-a-Northern-New-Jersey-Korean>link</a></div>
+<div id=Li2021><li>Li, Lanlan. "A sociophonetic study of Filipino English in Winnipeg, Canada." (2021).<a href=https://mspace.lib.umanitoba.ca/server/api/core/bitstreams/6898a67e-c672-4e70-9a61-c0438f0f29c5/content>link</a></div>
+<div id=LAP><li>Linguistic Atlas Project. Lexington, KY: University of Kentucky, 2025.<a href=https://linguisticatlasproject.org/>link</a></div>
+<div id=McCleary2016><li>McCleary, Bryce E. Between a Rock and a Hard Place: Investigating Gay Men, Oklahoma Dialectology, and Language Ideology. MS thesis. Oklahoma State University, 2016.<a href=https://openresearch.okstate.edu/bitstreams/ea8c2a81-b054-41c9-b395-9c7c6cc2b713/download>link</a></div>
+<div id=McLarty2016><li>McLarty, Jason, Tyler Kendall, and Charlie Farrington. "7. Investigating the Development of the Contemporary Oregonian English Vowel System." Publication of the American Dialect Society 101.1 (2016): 135-157.<a href=https://read.dukeupress.edu/pads/article-abstract/101/1/135/49724/7-Investigating-the-Development-of-the>link</a></div>
+<div id=Metcalf1972><li>Metcalf, Allan A. "Directions of change in southern California English." Journal of English Linguistics 6.1 (1972): 28-33.<a href=https://journals.sagepub.com/doi/abs/10.1177/007542427200600104>link</a></div>
+<div id=Moonwomon1991><li>Moonwomon, Birch. Sound Change in San Francisco English. University of California, Berkeley, 1991.<a href=https://escholarship.org/content/qt6qz10226/qt6qz10226.pdf>link</a></div>
+<div id=Mulder1982><li>Mulder, Jean. "The Tsimshian English dialect: The result of language interference." Essays in Native American English (1982): 95-112.<a href=>link</a></div>
+<div id=Newman2018><li>Newman, Michael, Víctor Fernández-Mallat, and Rafael Orozco. "Spanish-contact English in New York City." Immigrant Englishes Around the World. Routledge, 2025. 178-200.<a href=https://www.taylorfrancis.com/chapters/edit/10.4324/9781003401124-8/spanish-contact-english-new-york-city-michael-newman-v%C3%ADctor-fern%C3%A1ndez-mallat-rafael-orozco>link</a></div>
+<div id=O'Neil1993><li>O'Neil, Wayne. "Nicaraguan English in history." Historical Linguistics. Routledge, 2014. 279-318.<a href=https://www.taylorfrancis.com/chapters/edit/10.4324/9781315845814-10/nicaraguan-english-history-wayne-neil>link</a></div>
+<div id=Perry1785><li>Perry, William. <i>The Only Sure Guide to the English To Mass,</i> vol. 8, 1785.<a href=>link</a></div>
+<div id=Perez-Inofuentes2010><li>Perez-Inofuentes, Danae M. "Anglo-Paraguayan English." Further studies on the lesser‐known varieties of English (2015): 219-235.<a href=https://www.google.com/books/edition/Further_Studies_in_the_Lesser_known_Vari/-xHhzQEACAAJ?hl=en>Google Books</a></div>
+<div id=Primer1898><li>Primer, Sylvester. "Charleston Provincialisms." <i>Transactions and Proceedings of the Modern Language Association of America</i>, Vol. 3, Transactions of the Modern Language Association of America 1887 (1887), pp. 84-99<a href=https://www.google.com/books/edition/Transactions_and_Proceedings_of_the_Mode/cAkbAAAAYAAJ?hl=en&gbpv=1>Google Books</a></div>
+<div id=Purnell2009><li>Purnell, Thomas, Eric Raimy, and Joseph Salmons. "Defining dialect, perceiving dialect, and new dialect formation: Sarah Palin’s speech." Journal of English Linguistics 37.4 (2009): 331-355.<a href=https://www.researchgate.net/profile/Eric-Raimy/publication/228368151_Defining_Dialect_Perceiving_Dialect_and_New_Dialect_Formation_Sarah_Palin%27s_Speech/links/5446ac180cf2d62c304f327b/Defining-Dialect-Perceiving-Dialect-and-New-Dialect-Formation-Sarah-Palins-Speech.pdf>link</a></div>
+<div id=Rankinen2014><li>Rankinen, Wil. "The Michigan Upper Peninsula English Vowel System in Finnish American Communities in Marquette county." American Speech 89.3 (2014): 312-347.<a href=https://read.dukeupress.edu/american-speech/article-abstract/89/3/312/6014/The-Michigan-Upper-Peninsula-English-Vowel-System>link</a></div>
+<div id=Reed1961><li>Reed, Carroll E. "The pronunciation of English in the Pacific Northwest." Language 37.4 (1961): 559-564.<a href=https://www.jstor.org/stable/411357>link</a></div>
+<div id=Devonish2016><li>Devonish, Hubert, and Gregory Richardson. The English Creole of Aruba: A Commuity-Based Description of the San Nicolas Variety.<a href=scholar.google.com/scholar?hl=en&as_sdt=0%2C13&q=northern+cities+mexican+american+english&btnG=>link</a></div>
+<div id=Roeder2010><li>Roeder, Rebecca V. "Northern Cities Mexican American English: Vowel production and perception." American Speech 85.2 (2010): 163-184.<a href=scholar.google.com/scholar?hl=en&as_sdt=0%2C13&q=northern+cities+mexican+american+english&btnG=>link</a></div>
+<div id=Rowicka2005><li>Rowicka, Grażyna J. "American Indian English: The Quinault case." English World-Wide 26.3 (2005): 301-324.<a href=https://www.jbe-platform.com/content/journals/10.1075/eww.26.3.04row>link</a></div>
+<div id=Smith2008><li>Smith, Norval, and Vinije Haabo. "Suriname creoles: phonology." Schneider (ed.) (2008): 339-382.<a href=https://www.google.com/books/edition/The_Americas_and_the_Caribbean/bGjixKTt9JcC?hl=en&gbpv=1&dq=suriname+creoles+phonology&pg=PA339&printsec=frontcover>Google Books</a></div>
+<div id=Smith2018><li>Smith, James Gordon. Sociophonetic variation and change in Northern Ontario English vowels. University of Toronto (Canada), 2018.<a href=https://utoronto.scholaris.ca/server/api/core/bitstreams/0e74c9d4-d2f8-414d-b875-f00defc1814f/content>link</a></div>
+<div id=Sneller2020><li>Sneller, Betsy. "Phonological rule spreading across hostile lines:(TH)-fronting in Philadelphia." Language Variation and Change 32.1 (2020): 25-47.<a href=https://www.cambridge.org/core/journals/language-variation-and-change/article/abs/phonological-rule-spreading-across-hostile-lines-thfronting-in-philadelphia/6C0FC55738C87073807B11B1446A7951>link</a></div>
+<div id=Strand2010><li>Strand, Thea R., Michael Wroblewski, and Mary K. Good. "Words, woods, woyds: Variation and accommodation in schwar realization among African American, white, and Houma men in Southern Louisiana." Journal of english linguistics 38.3 (2010): 211-229.<a href=https://journals.sagepub.com/doi/abs/10.1177/0075424210373040>link</a></div>
+<div id=Thiel2019><li>Thiel, Anja. A Northern City going elsewhere: Apparent and real-time sound change in Ogdensburg, New York. Diss. Universität Bern, 2019.<a href=https://boristheses.unibe.ch/1644/>link</a></div>
+<div id=Thomas1788><li>Thomas, Isaiah. <i>New American Spelling-Book</i>1785.<a href=>link</a></div>
+<div id=Thomas2001><li>Thomas, Erik R.. An Acoustic Analysis of Vowel Variation in New World English. United States, Duke University Press, 2001.<a href=https://archive.org/details/acousticanalysis0000thom>archive.org</a></div>
+<div id=Thomas2019><li>Thomas, Erik R., ed. Mexican American English: Substrate influence and the birth of an ethnolect. Cambridge University Press, 2019.<a href=https://www.google.com/books/edition/Mexican_American_English/kVqHDwAAQBAJ?hl=en&gbpv=1&dq=mexican+american+english+erik+thomas&printsec=frontcover>Google Books</a></div>
+<div id=Thorburn2014><li>Thorburn, Jennifer. Dialect development in Nain, Nunatsiavut: Emerging English in a Canadian aboriginal community. Diss. Memorial University of Newfoundland, 2014.<a href=https://memorial.scholaris.ca/items/f6aa5484-c9a6-4cb4-be2c-257d4c4175f9>link</a></div>
+<div id=Wagner 2016><li>Wagner, Suzanne E., et al. "Reversal and re-organization of the Northern Cities Shift in Michigan." (2016).<a href=https://repository.upenn.edu/bitstreams/9260018b-df99-41da-af26-595bcbd231ca/download>link</a></div>
+<div id=Wassink2020><li>Wassink, Alicia Beckford, and Sharon Hargus. "2. Heritage language features and the Yakama English dialect." Publication of the American Dialect Society 105.1 (2020): 11-38.<a href=https://par.nsf.gov/servlets/purl/10213521>link</a></div>
+<div id=Wassink1999><li>Wassink, Alicia Beckford. "Historic low prestige and seeds of change: Attitudes toward Jamaican Creole." Language in Society 28.1 (1999): 57-92.<a href=https://www.cambridge.org/core/journals/language-in-society/article/abs/historic-low-prestige-and-seeds-of-change-attitudes-toward-jamaican-creole/B2CDEDC1AAB96FBF2E0E62864FA9FF31>link</a></div>
+<div id=Wassink2015><li>Wassink, Alicia Beckford. "Sociolinguistic patterns in Seattle English." Language Variation and Change 27.1 (2015): 31-58.<a href=https://www.cambridge.org/core/journals/language-variation-and-change/article/abs/sociolinguistic-patterns-in-seattle-english/08F887908799CD36921E7120135BBE13>link</a></div>
+<div id=Webster1789><li>Webster, Noah. <i>A Compendious Dictionary o Language</i> 1806.<a href=https://archive.org/details/compendiousdicti0000webs>archive.org</a></div>
+<div id=Wells1984><li>Wells, John Christopher. <i>Accents of English: Beyond the British Isles. 3.</i> Vol. 3. Cambridge University Press, 1982.<a href=https://www.google.com/books/edition/Accents_of_English/484eVQ7t8TMC?hl=en&gbpv=1&dq=accents+of+english+volume+3&pg=PA461&printsec=frontcover>Google Books</a></div>
+<div id=Williams2010><li>Williams, Jeffrey P. "Euro-Caribbean English varieties." The lesser-known varieties of English 1 (2010): 136-157.<a href=https://www.google.com/books/edition/The_Lesser_Known_Varieties_of_English/-TGSgT2SyH0C?hl=en&gbpv=1&dq=euro-caribbean+english&pg=PA136&printsec=frontcover>Google Books</a></div>
+<div id=Wong2014><li>Wong, Amy Wing-mei, and Lauren Hall-Lew. "Regional variability and ethnic identity: Chinese Americans in New York City and San Francisco." Language & Communication 35 (2014): 27-42.<a href=https://www.pure.ed.ac.uk/ws/portalfiles/portal/16378772/Regional_variability_and_ethnic_identity.pdf>link</a></div>
+</ul>
+</div>
+<!-- Leaflet JS -->
+
+
+	<script src="leaflet/leaflet.js"></script>
+<script src="leaflet.legend.js"></script>
+	<script src="district_geojson.js"></script>
+<script>
+
+
+
+var map = L.map("map", {
+	center: [23.22,-110.47],
+	zoom: 2.3,
+    });
+const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+	maxZoom: 19,
+	attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+
+
+
+const W1700 = L.layerGroup();
+const W1800 = L.layerGroup();
+const W1850 = L.layerGroup();
+const W1870 = L.layerGroup();
+const W1900 = L.layerGroup();
+const W1950 = L.layerGroup();
+const W1970 = L.layerGroup();
+const B1800 = L.layerGroup();
+const B1850 = L.layerGroup();
+const B1870 = L.layerGroup();
+const B1900 = L.layerGroup();
+const B1950 = L.layerGroup();
+const B1970 = L.layerGroup();
+const N1700 = L.layerGroup();
+const N1800 = L.layerGroup();
+const N1850 = L.layerGroup();
+const N1870 = L.layerGroup();
+const N1900 = L.layerGroup();
+const N1950 = L.layerGroup();
+const N1970 = L.layerGroup();
+const L1950 = L.layerGroup();
+const L1970 = L.layerGroup();
+const A1900 = L.layerGroup();
+const A1950 = L.layerGroup();
+const A1970 = L.layerGroup();
+
+
+
+
+const baseLayers = {'OpenStreetMap': osm};
+const overlays = {'White (born 1700-1799)': W1700};
+const layerControl = L.control.layers(baseLayers, overlays).addTo(map);
+
+
+layerControl.addOverlay(W1850, '— (b. 1800-1875)');
+layerControl.addOverlay(W1870, '— (b. 1875-1899)');
+layerControl.addOverlay(W1900, '— (b. 1900-1945)');
+layerControl.addOverlay(W1950, '— (b. 1946-1975)');
+layerControl.addOverlay(W1970, '— (b. 1975-)');
+layerControl.addOverlay(B1850, 'Black/Creole (born 1800-1875)');
+layerControl.addOverlay(B1870, '— (b. 1875-1899)');
+layerControl.addOverlay(B1900, '— (b. 1900-1945)');
+layerControl.addOverlay(B1950, '— (b. 1946-1975)');
+layerControl.addOverlay(B1970, '— (b. 1975-)');
+layerControl.addOverlay(N1900, 'Indigenous (born 1900-1945)');
+layerControl.addOverlay(N1950, '— (b. 1945-)');
+layerControl.addOverlay(L1950, 'US Latinos (born 1946-1975)');
+layerControl.addOverlay(L1970, '— (b. 1975-)');
+layerControl.addOverlay(A1900, 'Asians (born 1900-1945)');
+layerControl.addOverlay(A1950, '— (b. 1946-1975)');
+layerControl.addOverlay(A1970, '— (b. 1975-)');
+
+
+
+
+
+
+	const Mn = L.icon({
+    iconUrl: 'rhombus-orange.png',
+    iconSize:     [20, 20], 
+    iconAnchor:   [2, 2], 
+    popupAnchor:  [0, 0] });
+    const Md = L.icon({
+    iconUrl: 'rhombus-red.png',
+    iconSize:     [10, 10], 
+    iconAnchor:   [2, 2], 
+    popupAnchor:  [0, 0] });
+	const Mt = L.icon({
+    iconUrl: 'rhombus-blue.png',
+	iconSize:     [20, 20],     
+	iconAnchor:   [2, 2], 
+    popupAnchor:  [0, 0] }); 
+	const Mu = L.icon({
+    iconUrl: 'rhombus-black.png',
+	iconSize:     [20, 20],     
+	iconAnchor:   [2, 2], 
+    popupAnchor:  [0, 0] }); 
+	const Me = L.icon({
+    iconUrl: 'rhombus-yellow.png',
+    iconSize:     [20, 20], 
+    iconAnchor:   [2, 2], 
+    popupAnchor:  [0, 0] }); 
+	const Dn = L.icon({
+    iconUrl: 'circle-orange.png',
+    iconSize:     [20, 20],  
+    iconAnchor:   [2, 2], 
+    popupAnchor:  [0, 0] });
+	const Dd = L.icon({
+    iconUrl: 'circle-red.png',
+    iconSize:     [20, 20],  
+    iconAnchor:   [2, 2], 
+    popupAnchor:  [0, 0] }); 
+	const Dt = L.icon({
+    iconUrl: 'circle-blue.png',
+    iconSize:     [20, 20],  
+    iconAnchor:   [2, 2], 
+    popupAnchor:  [0, 0] }); 
+	const Du = L.icon({
+    iconUrl: 'circle-purple.png',
+    iconSize:     [20, 20],  
+    iconAnchor:   [2, 2], 
+    popupAnchor:  [0, 0] }); 
+	const De = L.icon({
+    iconUrl: 'circle-yellow.png',
+    iconSize:     [20, 20],  
+    iconAnchor:   [2, 2], 
+    popupAnchor:  [0, 0] });
+	const Fn = L.icon({
+    iconUrl: 'dot-rhombus-orange.png',
+    iconSize:     [20, 20],  
+    iconAnchor:   [2, 2], 
+    popupAnchor:  [0, 0] }); 
+	const Fd = L.icon({
+    iconUrl: 'dot-rhombus-red.png',
+    iconSize:     [20, 20],  
+    iconAnchor:   [2, 2], 
+    popupAnchor:  [0, 0] }); 
+    const Ft = L.icon({
+    iconUrl: 'dot-rhombus-blue.png',
+    iconSize:     [20, 20],  
+    iconAnchor:   [2, 2], 
+    popupAnchor:  [0, 0] }); 
+    const Fu = L.icon({
+    iconUrl: 'dot-rhombus-black.png',
+    iconSize:     [20, 20],  
+    iconAnchor:   [2, 2], 
+    popupAnchor:  [0, 0] }); 
+	const Fe = L.icon({
+    iconUrl: 'dot-rhombus-yellow.png',
+    iconSize:     [20, 20],  
+    iconAnchor:   [2, 2], 
+    popupAnchor:  [0, 0] }); 
+    const Pn = L.icon({
+    iconUrl: 'square-blue.png',
+    iconSize:     [20, 20],  
+    iconAnchor:   [2, 2], 
+    popupAnchor:  [0, 0] }); 
+	const Pd = L.icon({
+    iconUrl: 'leaf-gray.png',
+    iconSize:     [20, 20],  
+    iconAnchor:   [2, 2], 
+    popupAnchor:  [0, 0] }); 
+    const Pt = L.icon({
+    iconUrl: 'leaf-gray.png',
+    iconSize:     [20, 20],  
+    iconAnchor:   [2, 2], 
+    popupAnchor:  [0, 0] }); 
+    const Pu = L.icon({
+    iconUrl: 'leaf-gray.png',
+    iconSize:     [20, 20],  
+    iconAnchor:   [2, 2], 
+    popupAnchor:  [0, 0] }); 
+	const Pe = L.icon({
+    iconUrl: 'leaf-gray.png',
+    iconSize:     [20, 20],  
+    iconAnchor:   [2, 2], 
+    popupAnchor:  [0, 0] });
+    const Nn = L.icon({
+    iconUrl: 'square-blue.png',
+    iconSize:     [20, 20],  
+    iconAnchor:   [2, 2], 
+    popupAnchor:  [0, 0] }); 
+	const Nd = L.icon({
+    iconUrl: 'leaf-gray.png',
+    iconSize:     [20, 20],  
+    iconAnchor:   [2, 2], 
+    popupAnchor:  [0, 0] }); 
+    const Nt = L.icon({
+    iconUrl: 'leaf-gray.png',
+    iconSize:     [20, 20],  
+    iconAnchor:   [2, 2], 
+    popupAnchor:  [0, 0] }); 
+    const Nu = L.icon({
+    iconUrl: 'leaf-gray.png',
+    iconSize:     [20, 20],  
+    iconAnchor:   [2, 2], 
+    popupAnchor:  [0, 0] }); 
+	const Ne = L.icon({
+    iconUrl: 'leaf-gray.png',
+    iconSize:     [20, 20],  
+    iconAnchor:   [2, 2], 
+    popupAnchor:  [0, 0] }); 
+    const Hn = L.icon({
+    iconUrl: 'circle-orange.png',
+    iconSize:     [20, 20],  
+    iconAnchor:   [2, 2], 
+    popupAnchor:  [0, 0] }); 
+	const Hd = L.icon({
+    iconUrl: 'circle-red.png',
+    iconSize:     [20, 20],  
+    iconAnchor:   [2, 2], 
+    popupAnchor:  [0, 0] }); 
+    const Ht = L.icon({
+    iconUrl: 'circle-blue.png',
+    iconSize:     [20, 20],  
+    iconAnchor:   [2, 2], 
+    popupAnchor:  [0, 0] }); 
+    const Hu = L.icon({
+    iconUrl: 'circle-purple.png',
+    iconSize:     [20, 20],  
+    iconAnchor:   [2, 2], 
+    popupAnchor:  [0, 0] }); 
+	const He = L.icon({
+    iconUrl: 'circle-yellow.png',
+    iconSize:     [20, 20],  
+    iconAnchor:   [2, 2], 
+    popupAnchor:  [0, 0] }); 
+
+
+const legend = L.control.Legend({
+            position: "bottomleft",
+            collapsed: false,
+            symbolWidth: 20,
+            opacity: 1,
+            column: 3,
+		title: "Marker Shape || Marker Color || Lines",
+            legends: [{
+                label: "diphthongal /ei/",
+                type: "image",
+                url: "circle-white.png",
+            }, {
+                label: "monophthongal /ei/",
+                type: "image",
+                url: "rhombus-white.png"
+            }, {
+                label: "falling /ei/",
+                type: "image",
+                url: "dot-rhombus.png"
+            }, {
+                label: "pane-pain unmerged",
+                type: "image",
+                url: "star-white.png"
+            }, {
+                label: "",
+                type: "rectangle",
+                color: "#FFFF",
+                fillColor: "#FFFF",
+
+            }, {
+                label: "/æn/ tense",
+                type: "rectangle",
+                color: "#FFA500",
+                fillColor: "#FFA500",
+                
+             }, {
+                label: "Bahamian /æd/ raising",
+               type: "rectangle",
+                color: "#FF0000",
+                fillColor: "#FF0000",
+                
+            }, {
+                label: "BATH tense",
+                type: "rectangle",
+                color: "#00008b",
+                fillColor: "#00008b",
+            }, {
+                label: "BATH upglided",
+                type: "rectangle",
+                color: "black",
+                fillColor: "#00008b",
+                          }, {
+                label: "other",
+                type: "rectangle",
+                color: "#black",
+                fillColor: "#FFFF00",
+            }, {
+                label: "/æ/ and /ε/-retraction",
+                type: "polygon",
+				sides: 5,
+                color: "#0000FF",
+                fillColor: "#87CEEB",
+            }, {
+                label: "Northern Cities Shift",
+               type: "polygon",
+				sides: 5,
+                color: "#8B0000",
+                fillColor: "#FFBF00",
+            }, {
+                label: "Southern/AA Shift",
+               type: "polygon",
+				sides: 5,
+                color: "#8B0000",
+                fillColor: "#FF474C",
+            }, {
+                label: "/æ/-/ε/ or /ε/-/ɪ/ merger",
+               type: "polyline",
+               	dashArray: [5, 5],
+                color: "black",
+            }, {
+                label: "happY tensing",
+               type: "polyline",
+                color: "black",
+            }]
+        })
+        .addTo(map);
+
+        
+
+
+function getColorWord(d) {
+		return d > 20 ? 'black' :
+			d > 10   ? '#3b8132' : '#FFEDA0';
+	}
+	
+ function getWeightWord(d) {
+		return e > 20 ? 2 :
+			e > 10   ? 5 : 1;
+	}
+
+ function getDashWord(d) {
+		return f > 20 ? "[5,5]" :
+			f > 10   ? "" : "";
+	}
+	
+ function getDashPhono(f) {
+		return f > 3 ? "[5,5]" :
+		f > 2 ? "" :
+			f > 1  ? "" : "";
+	}	
+	
+function getColorPhono(f) {
+		return f > 5 ? "red" :
+		f > 4 ? "blue" :
+		f > 3 ? "green" :
+		f > 2 ? "gray" :
+			f > 1  ? "black" : "red";
+	}	
+	
+	
+function getFillcolorPhono(f) {
+		return f = 5 ? "red" :
+		f = 4 ? "red" :
+		f = 3 ? "black" :
+		f = 2 ? "gray" :
+			f = 1  ? "black" : "red";
+	}	
+	
+	
+
+
+function polygonstyle(feature) {
+		return {
+			weight: 2,
+			opacity: 1,
+			dashArray: getDashPhono(feature.properties.color),
+			color:  getColorPhono(feature.properties.color),
+			fillOpacity: 0.7,
+			fillColor:  getFillcolorPhono(feature.properties.color)
+		};
+	}
+	
+	function wordstyle(feature) {
+		return {
+			weight: getWeightWord(feature.properties.density),
+			opacity: 1,
+			dashArray: getDashWord(feature.properties.density),
+			color:  getColorWord(feature.properties.density),
+			fillOpacity: 0.7,
+			fillColor: 'gray'
+		};
+	}
+
+	function highlightFeature(e) {
+		const layer = e.target;
+
+		layer.setStyle({
+			weight: 5,
+			color: '#666',
+			dashArray: '',
+			fillOpacity: 0.4
+		});
+		
+    if (layer.feature.properties.bringToFront) {
+        layer.bringToFront();
+    }
+
+		info.update(layer.feature.properties);
+	}
+
+
+
+	function resetHighlight(e) {
+		geojson.resetStyle(e.target);
+		info.update();
+		
+	}
+
+	function zoomToFeature(e) {
+		map.fitBounds(e.target.getBounds());
+	}
+
+	function onEachFeature(feature, layer) {
+		layer.on({
+			mouseover: highlightFeature,
+			mouseout: resetHighlight,
+		});
+				layer.bindPopup("<p>"+feature.properties.f1+"</p>");
+
+	}
+	
+function getColoring(d) {
+    return d == 'Dictionary of American Regional English' ? 'blue':
+           d == 'Linguistic Atlas Project' ? 'red' : 
+           d == 'Ian Hancock' ? 'green' :
+           d == 'Survey of Canadian English' ? 'yellow' :'gray';
+};
+	
+
+	
+var Black1900 = L.geoJson(Black1900, {
+    style: function(feature) {
+        return {
+            color: getColorPhono(feature.properties.color),
+            weight: 1,
+        	dashArray: getDashPhono(feature.properties.color),
+            fillColor: getFillcolorPhono(feature.properties.color),
+            fillOpacity: 0.7
+        };
+    }
+}).addTo(B1900);
+	
+var Black1970 = L.geoJson(Black1970, {
+    style: function(feature) {
+        return {
+            color: getColorPhono(feature.properties.color),
+            weight: 1,
+        	dashArray: getDashPhono(feature.properties.color),
+            fillColor: getFillcolorPhono(feature.properties.color),
+            fillOpacity: 0.7
+        };
+    }
+	}).addTo(B1970);	
+	
+var White1900 = L.geoJson(White1900, {
+    style: function(feature) {
+        return {
+            color: getColorPhono(feature.properties.color),
+            weight: 1,
+        	dashArray: getDashPhono(feature.properties.color),
+            fillColor: getFillcolorPhono(feature.properties.color),
+            fillOpacity: 0.7
+        };
+    }
+	}).addTo(W1900);	
+
+var White1950 = L.geoJson(White1950, {
+    style: function(feature) {
+        return {
+            color: getColorPhono(feature.properties.color),
+            weight: 1,
+        	dashArray: getDashPhono(feature.properties.color),
+            fillColor: getFillcolorPhono(feature.properties.color),
+            fillOpacity: 0.7
+        };
+    }
+	}).addTo(W1950);	
+
+var White1970 = L.geoJson(White1970, {
+    style: function(feature) {
+        return {
+            color: getColorPhono(feature.properties.color),
+            weight: 1,
+        	dashArray: getDashPhono(feature.properties.color),
+            fillColor: getFillcolorPhono(feature.properties.color),
+            fillOpacity: 0.7
+        };
+    }
+	}).addTo(W1970);	
+
+
+var wordlegend;
+
+var wordRegions = L.geoJson(WordMaps, {
+		wordstyle,
+		onEachFeature
+	});
+	
+
+	
+document.getElementById("first-button")
+        .addEventListener('click', function () {
+
+          if (wordlegend instanceof L.Control) { map.removeControl(wordlegend); }
+
+
+          wordlegend = L.control({ position: "topleft",});
+          
+          wordlegend.onAdd = function (map) {
+          
+            var div = L.DomUtil.create('div', 'info legend'),//,
+         grades = ["Dictionary of American Regional English", "Linguistic Atlas Project", "Ian Hancock", "Survey of Canadian English"],
+                labels = [];
+
+            for (var i = 0; i < grades.length; i++) {
+               div.innerHTML +=
+                    '<i style="outline-style: solid; background:' + getColoring(grades[i]) +'"></i> ' +
+                    grades[i]  + '<br>' ;
+          }
+          
+                   
+            return div;
+          };
+          wordlegend.addTo(map);
+          	
+wordRegions.addTo(map);
+
+       });
+
+//click to change color style to race categories
+document.getElementById("second-button")
+        .addEventListener('click', function () {
+ 		  map.removeLayer(wordRegions);
+
+
+          if (wordlegend instanceof L.Control) { map.removeControl(wordlegend); }
+
+          legend = L.control({position: 'topright'});
+
+          legend.onAdd = function (map) {
+
+            //had to create a dummy div to get add/remove to work.
+            var div = L.DomUtil.create('div', 'info legend')//,
+            return div;
+          };
+          legend.addTo(map);
+
+       });
+
+
+</script>
+</body>
+
+
+
+
